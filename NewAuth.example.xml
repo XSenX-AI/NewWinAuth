@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WinAuth version="3.2">
+  <alwaysontop>true</alwaysontop>
+  <usetrayicon>false</usetrayicon>
+  <autosize>true</autosize>
+</WinAuth>

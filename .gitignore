@@ -1,0 +1,29 @@
+# User authenticator data and exported secrets
+NewAuth.xml
+NewAuth-*.txt
+*.export-check.txt
+*.import-check.txt
+*.import-check.xml
+
+# Build and publish output
+bin/
+obj/
+publish/
+.ui-render-check/
+TestResults/
+
+# Visual Studio and user-specific files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Signing material and local secrets
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Local AI maintenance log
+CODEx_NOTES.md
