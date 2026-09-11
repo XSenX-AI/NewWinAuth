@@ -48,7 +48,8 @@ public partial class MainForm : Form
             row.RenameRequested += _ => RenameToken(entryIndex);
             row.CopyCodeRequested += _ => CopyTokenCode(entryIndex);
             row.DeleteRequested += _ => DeleteToken(entryIndex);
-            row.ShowSecretRequested += _ => ShowTokenSecret(entryIndex);
+            // Let the context menu close and release input capture before opening a modal window.
+            row.ShowSecretRequested += _ => BeginInvoke(() => ShowTokenSecret(entryIndex));
             authenticatorRows.Add(row);
             authenticatorList.Controls.Add(row);
         }
@@ -133,7 +134,25 @@ public partial class MainForm : Form
         }
 
         using SecretKeyForm form = new(entry);
-        form.ShowDialog(this);
+        bool wasTopMost = TopMost;
+        try
+        {
+            // Transfer the owner's topmost state so it cannot obscure the modal window.
+            TopMost = false;
+            form.TopMost = wasTopMost;
+            form.Shown += (_, _) =>
+            {
+                form.BringToFront();
+                form.Activate();
+            };
+            form.ShowDialog(this);
+        }
+        finally
+        {
+            TopMost = wasTopMost;
+            BringToFront();
+            Activate();
+        }
     }
 
     private void ShowOperationError(Exception exception) => MessageBox.Show(this, exception.Message, "NewWinAuth", MessageBoxButtons.OK, MessageBoxIcon.Warning);
